@@ -1,0 +1,11 @@
+# Main Zsh loader
+ZSH_CONFIG_DIR="$HOME/.zshrc.d"
+
+# Automatically source all custom zsh files
+if [ -d "$ZSH_CONFIG_DIR" ]; then
+    for config_file in "$ZSH_CONFIG_DIR"/**/*.zsh "$ZSH_CONFIG_DIR"/*.zsh; do
+        [ -f "$config_file" ] && source "$config_file"
+    done
+fi
+unset config_file
+
